@@ -1,0 +1,153 @@
+// Copyright 2023 Stack.Build LLC. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// Protos for Apidoc data.
+//
+// Apidoc collects information about global modules.
+syntax = "proto3";
+
+package stardoc_output;
+
+import "tools/apigen/stardoc_output.proto";
+
+// The root output proto of Apidoc.
+message ApiInfo {
+  // The docstring present at the top of the api.
+  string api_docstring = 1;
+
+  repeated stardoc_output.ModuleInfo module_info = 2;
+}
+
+message Api {
+    repeated ValueInfo global = 1;
+}
+
+message ValueInfo {
+    string doc = 1;
+    StringInfo string = 2;
+    TypeInfo type = 3;
+    TruthInfo truth = 4;
+    HashableInfo hash = 5;
+    ComparableInfo compare = 6;
+    TotallyOrderedInfo totally_ordered = 7;
+    CallableInfo callable = 8;
+    IterableInfo iterable = 9;
+    SequenceInfo sequence = 10;
+    IndexableInfo index = 12;
+    SliceableInfo slice = 13;
+    HasSetIndexInfo set_index = 14;
+    MappingInfo mapping = 15;
+    HasSetKeyInfo set_key = 16;
+    HasBinaryInfo binary = 17;
+    HasUnaryInfo unary = 18;
+    HasSetFieldInfo set_field = 19;
+}
+
+message StringInfo {
+    string doc = 1;
+}
+
+message TypeInfo {
+    string doc = 1;
+}
+
+message TruthInfo {
+    string doc = 1;
+}
+
+message HashableInfo {
+    string doc = 1;
+}
+
+message ComparableInfo {
+    string doc = 1;
+}
+
+message TotallyOrderedInfo {
+    string doc = 1;
+}
+
+message CallableInfo {
+    string doc = 1;
+    repeated PositionalArgInfo positional_arg = 2;
+    repeated KeywordArgInfo keyword_arg = 3;
+    ReturnValueInfo return_value = 4;
+}
+
+message IterableInfo {
+    string doc = 1;
+    string type = 2;
+}
+
+message SequenceInfo {
+    string doc = 1;
+    string type = 2;
+}
+
+message IndexableInfo {
+    string doc = 1;
+    string type = 2;
+}
+
+message SliceableInfo {
+    string doc = 1;
+    string type = 2;
+}
+
+message HasSetIndexInfo {
+    string doc = 1;
+    string type = 2;
+}
+
+message MappingInfo {
+    string doc = 1;
+    repeated MemberInfo member = 3;
+}
+
+message MemberInfo {
+    string doc = 1;
+    string key_type = 2;
+    string value_type = 3;
+}
+
+message HasBinaryInfo {
+    string doc = 1;
+}
+
+message HasUnaryInfo {
+    string doc = 1;
+}
+
+message HasSetFieldInfo {
+    string doc = 1;
+}
+
+message PositionalArgInfo {
+    string doc = 1;
+    int32 position = 2;
+    string type = 3;
+}
+
+message KeywordArgInfo {
+    string doc = 1;
+    string name = 2;
+    string type = 3;
+    bool mandatory = 4;
+    string default_value = 5;
+}
+
+message ReturnValueInfo {
+    string doc = 1;
+    string type = 2;
+}

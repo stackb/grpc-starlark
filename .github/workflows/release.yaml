@@ -39,7 +39,6 @@ jobs:
 
       - name: build release binaries
         env:
-          # Bazelisk will download bazel to here
           XDG_CACHE_HOME: ~/.cache/bazel-repo
         run: >-
           bazel
@@ -51,7 +50,6 @@ jobs:
 
       - name: Prepare release assets
         env:
-          # Bazelisk will download bazel to here
           RELEASE_VERSION: ${{ steps.vars.outputs.tag }}
         run: >-
           cp bazel-bin/cmd/grpcstar/grpcstar_darwin_amd64.zip grpcstar_darwin_amd64.${{ env.RELEASE_VERSION }}.zip &&

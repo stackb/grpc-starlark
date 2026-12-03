@@ -1,0 +1,24 @@
+load("@rules_proto//proto:defs.bzl", "proto_descriptor_set", "proto_library")
+load("@build_stack_grpc_starlark//rules:grpcstar_binary.bzl", "grpcstar_binary")
+
+proto_library(
+    name = "stardoc_output_proto",
+    srcs = [
+        "apidoc_output.proto",
+        "stardoc_output.proto",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+proto_descriptor_set(
+    name = "stardoc_output_proto_descriptor",
+    visibility = ["//visibility:public"],
+    deps = ["stardoc_output_proto"],
+)
+
+grpcstar_binary(
+    name = "apidoc",
+    descriptor = ":stardoc_output_proto_descriptor",
+    importpath = "github.com/stackb/grpc-starlark/tools/apigen",
+    main = "apidoc.star",
+)
